@@ -24,19 +24,23 @@ By default, if no version is specified, the buildpack will:
 
 ### Pin via `engines`
 
+`engines.bun` also accepts a semver range; the newest matching release is installed:
+
 ```json
 {
   "engines": {
-    "bun": "1.1.0"
+    "bun": "1.3.x"
   }
 }
 ```
 
 > **Warning:** Not pinning a version means the buildpack will install the latest bun at build time, which may cause non-reproducible builds.
 
+Bun and Node.js archives are checked against the `SHASUMS256.txt` published with their release before they are installed.
+
 ## Node.js
 
-If your `package.json` includes an `engines.node` field, the buildpack will also install Node.js at that version using [n](https://github.com/tj/n):
+If your `package.json` includes an `engines.node` field, the buildpack will also install the newest Node.js release matching that semver range from [nodejs.org](https://nodejs.org/dist/):
 
 ```json
 {
@@ -48,13 +52,18 @@ If your `package.json` includes an `engines.node` field, the buildpack will also
 
 ## Build steps
 
-1. Installs Node.js (if `engines.node` is set)
-2. Installs Bun
+1. Installs Bun
+2. Installs Node.js (if `engines.node` is set)
 3. Runs `bun install --frozen-lockfile`
-4. Runs `bun run build`
+4. Runs `bun run build` when the `build` script exists
 5. Removes dev dependencies
 6. Runs `bun install --frozen-lockfile --production`
-7. Clears the bun package cache
+
+## Development
+
+`bun run test` builds and starts sample apps in the `scalingo/scalingo-24` image, so it needs Docker.
+
+`bin/compile` runs on its own Bun, the `@oven/bun-linux-x64-baseline` version and sha512 recorded in `bun.lock`, so Renovate updates both together.
 
 ## Usage on Scalingo
 
