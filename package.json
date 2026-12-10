@@ -1,0 +1,14 @@
+{
+  "name": "bun-buildpack",
+  "private": true,
+  "packageManager": "bun@1.4.5",
+  "scripts": {
+    "check": "bun check",
+    "fmt": "bun fmt",
+    "test": "bun test"
+  },
+  "devDependencies": {
+    "@tsconfig/bun": "1.0.12",
+    "@types/bun": "1.4.5"
+  }
+}
