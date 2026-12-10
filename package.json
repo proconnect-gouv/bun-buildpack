@@ -10,5 +10,8 @@
   "devDependencies": {
     "@tsconfig/bun": "1.0.12",
     "@types/bun": "1.4.5"
+  },
+  "optionalDependencies": {
+    "@oven/bun-linux-x64-baseline": "1.4.5"
   }
 }
